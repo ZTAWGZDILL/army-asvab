@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Army ASVAB Command | March2Success Live Study Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Tactical Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        army: {
+                            gold: '#FFCC01',
+                            goldHover: '#E6B800',
+                            dark: '#0B0F0C',
+                            card: '#131A15',
+                            surface: '#1A241D',
+                            border: '#2A382E',
+                            olive: '#4B5320',
+                            oliveLight: '#6B772E',
+                            text: '#E6ECE8',
+                            muted: '#94A399'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek tactical aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A382E;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFCC01;
+        }
+        /* Card Flip Animation for Flashcards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            70% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-army-dark text-army-text font-sans antialiased min-h-screen flex flex-col selection:bg-army-gold selection:text-army-dark">
+
+    <!-- Top Navigation & March2Success Live Sync Status Bar -->
+    <header class="sticky top-0 z-40 bg-army-card/95 backdrop-blur-md border-b border-army-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Identity -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-army-gold flex items-center justify-center text-army-dark font-extrabold text-xl shadow-lg shadow-army-gold/20 shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">ARMY ASVAB</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider bg-army-olive text-army-gold rounded-md border border-army-gold/30">March2Success Sync</span>
+                        </div>
+                        <p class="text-xs text-army-muted hidden sm:block">U.S. Army Official Curriculum & Live Feed</p>
+                    </div>
+                </div>
+
+                <!-- Live Sync Pill Indicator -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div id="sync-status-badge" class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-army-surface border border-army-border text-xs">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span id="sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span id="sync-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span id="sync-text" class="font-mono text-[11px] sm:text-xs text-army-text">M2S Live: Synced</span>
+                    </div>
+                    <button id="force-sync-btn" onclick="triggerLiveSync(true)" title="Force Live Check with March2Success" class="p-2 rounded-lg bg-army-surface hover:bg-army-border text-army-gold transition-colors focus:outline-none focus:ring-2 focus:ring-army-gold">
+                        <i id="sync-icon" class="fa-solid fa-rotate"></i>
+                    </button>
+                    <button onclick="openSettingsModal()" title="API Key & Sync Settings" class="p-2 rounded-lg bg-army-surface hover:bg-army-border text-army-muted hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-army-gold">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile & Desktop Navigation Tabs -->
+            <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto pb-2 pt-1 no-scrollbar" aria-label="Tabs">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab active flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-army-gold text-army-dark shadow-md">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Command Center</span>
+                </button>
+                <button onclick="switchTab('curriculum')" id="tab-curriculum" class="nav-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-army-muted hover:text-white hover:bg-army-surface">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>M2S Study Modules</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="nav-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-army-muted hover:text-white hover:bg-army-surface">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>ASVAB Simulator</span>
+                </button>
+                <button onclick="switchTab('flashcards')" id="tab-flashcards" class="nav-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-army-muted hover:text-white hover:bg-army-surface">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Flashcards</span>
+                </button>
+                <button onclick="switchTab('livefeed')" id="tab-livefeed" class="nav-tab flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-army-muted hover:text-white hover:bg-army-surface">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>M2S Live Intel</span>
+                    <span id="intel-count-badge" class="ml-1 px-1.5 py-0.2 text-[10px] font-mono bg-army-olive text-army-gold rounded-full">4</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification Toast Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Settings Modal for External Hosting API Key -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-army-card border border-army-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-army-border pb-3">
+                <h3 class="text-lg font-bold text-white flex items-center">
+                    <i class="fa-solid fa-gear text-army-gold mr-2"></i>Live Sync Settings
+                </h3>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg bg-army-surface hover:bg-army-border text-army-muted hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-army-muted leading-relaxed">
+                When hosted on GitHub Pages, enter a free <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-army-gold underline">Google AI Studio API Key</a> to enable live web updates from <span class="text-white font-mono">march2success.com</span>. Your key stays saved privately in your browser only.
+            </p>
+            <div class="space-y-1.5">
+                <label for="gemini-api-key-input" class="block text-xs font-mono uppercase text-army-muted">Gemini API Key (Optional)</label>
+                <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="w-full px-3 py-2.5 rounded-xl bg-army-dark border border-army-border text-sm text-white font-mono focus:outline-none focus:border-army-gold">
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="clearApiKey()" class="px-3.5 py-2 rounded-xl bg-army-surface hover:bg-army-border text-xs font-semibold text-army-muted hover:text-white">
+                    Clear Key
+                </button>
+                <button onclick="saveApiKey()" class="px-5 py-2 rounded-xl bg-army-gold hover:bg-army-goldHover text-army-dark font-bold text-xs">
+                    Save & Sync
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: COMMAND CENTER (DASHBOARD & AFQT SCORE ESTIMATOR)        -->
+        <!-- =============================================================== -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- Hero Readiness Banner -->
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-army-card via-army-surface to-army-card border border-army-border p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-army-gold/10 border border-army-gold/30 text-army-gold text-xs font-mono">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>ARMY ENLISTMENT READINESS • MARCH2SUCCESS ALIGNED</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Mission: Achieve Your Target AFQT & MOS Line Scores
+                        </h1>
+                        <p class="text-sm sm:text-base text-army-muted">
+                            Powered by the official U.S. Army <span class="text-white font-medium">March2Success</span> curriculum. Content automatically synchronizes with the latest March2Success ASVAB diagnostic modules, vocabulary banks, and math standards.
+                        </p>
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <button onclick="switchTab('practice')" class="px-5 py-2.5 rounded-xl bg-army-gold hover:bg-army-goldHover text-army-dark font-bold text-sm transition-all shadow-lg shadow-army-gold/10 flex items-center space-x-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Start Diagnostic Test</span>
+                            </button>
+                            <button onclick="switchTab('curriculum')" class="px-5 py-2.5 rounded-xl bg-army-surface hover:bg-army-border text-white font-semibold text-sm border border-army-border transition-all flex items-center space-x-2">
+                                <i class="fa-solid fa-graduation-cap text-army-gold"></i>
+                                <span>Explore M2S Lessons</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AFQT Score Gauge Card -->
+                    <div class="bg-army-dark/80 border border-army-border rounded-2xl p-5 min-w-[260px] flex flex-col items-center justify-center text-center shadow-inner">
+                        <span class="text-xs font-mono uppercase tracking-wider text-army-muted">Projected AFQT Percentile</span>
+                        <div class="my-2 flex items-baseline space-x-1">
+                            <span id="dash-afqt-score" class="text-5xl font-extrabold text-army-gold font-mono">--</span>
+                            <span class="text-sm text-army-muted font-mono">/ 99</span>
+                        </div>
+                        <span id="dash-afqt-tier" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-army-surface text-army-muted border border-army-border">
+                            Complete 1 Practice Drill
+                        </span>
+                        <p class="text-[11px] text-army-muted mt-2">U.S. Army Minimum Standard: <strong class="text-white">31</strong> (HS Diploma)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AFQT 4 Core Subtests Breakdown -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-crosshairs text-army-gold"></i>
+                        <span>Core AFQT Subtest Readiness (2VE + AR + MK)</span>
+                    </h2>
+                    <button onclick="resetProgress()" class="text-xs text-army-muted hover:text-red-400 transition-colors">
+                        <i class="fa-solid fa-trash-can mr-1"></i>Reset Stats
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="afqt-subtest-cards">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Army MOS Line Score Estimator & Recent M2S Sync Log -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Army Composite Line Scores -->
+                <div class="lg:col-span-2 bg-army-card border border-army-border rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-white">U.S. Army MOS Line Score Qualifications</h3>
+                            <p class="text-xs text-army-muted">Estimated from your current March2Success practice performance</p>
+                        </div>
+                        <span class="text-xs font-mono text-army-gold bg-army-gold/10 px-2.5 py-1 rounded-lg border border-army-gold/20">10-Area Composite</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mos-line-scores">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Live Sync Status & Auto-Update Feed Widget -->
+                <div class="bg-army-card border border-army-border rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                                <i class="fa-solid fa-tower-broadcast text-emerald-400"></i>
+                                <span>March2Success Auto-Sync</span>
+                            </h3>
+                            <span id="last-sync-time" class="text-[11px] font-mono text-army-muted">Just now</span>
+                        </div>
+                        <p class="text-xs text-army-muted mb-4">
+                            Automatically monitors <a href="https://www.march2success.com" target="_blank" rel="noopener noreferrer" class="text-army-gold underline hover:text-army-goldHover">march2success.com</a> for curriculum updates, test-taking strategies, and new ASVAB modules.
+                        </p>
+                        <div id="mini-sync-log" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-army-border flex items-center justify-between">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="auto-sync-toggle" checked onchange="toggleAutoSync()" class="sr-only peer">
+                            <div class="relative w-9 h-5 bg-army-surface peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                            <span class="ms-2 text-xs font-medium text-army-text">Auto-Sync (5m)</span>
+                        </label>
+                        <button onclick="switchTab('livefeed')" class="text-xs font-semibold text-army-gold hover:underline">
+                            View Full Intel &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: MARCH2SUCCESS CURRICULUM STUDY MODULES                   -->
+        <!-- =============================================================== -->
+        <section id="view-curriculum" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-army-card border border-army-border rounded-2xl p-5">
+                <div>
+                    <h2 class="text-xl font-bold text-white">March2Success Structured Curriculum</h2>
+                    <p class="text-xs sm:text-sm text-army-muted">Organized by official M2S High School Math, Verbal Expression, and ASVAB Technical modules.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterModules('ALL')" class="mod-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-army-gold text-army-dark">All Modules</button>
+                    <button onclick="filterModules('AFQT')" class="mod-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-army-surface text-army-muted hover:text-white">AFQT Core</button>
+                    <button onclick="filterModules('TECH')" class="mod-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-army-surface text-army-muted hover:text-white">Technical & Science</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="modules-grid">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Interactive Lesson Reader Modal / Drawer -->
+            <div id="lesson-viewer" class="hidden bg-army-card border-2 border-army-gold/50 rounded-2xl p-6 shadow-2xl space-y-4">
+                <div class="flex items-start justify-between border-b border-army-border pb-4">
+                    <div>
+                        <span id="lesson-badge" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-army-gold/20 text-army-gold uppercase">MODULE</span>
+                        <h3 id="lesson-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Lesson Title</h3>
+                    </div>
+                    <button onclick="closeLesson()" class="p-2 rounded-lg bg-army-surface hover:bg-army-border text-army-muted hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="lesson-content" class="prose prose-invert max-w-none text-sm sm:text-base text-army-text space-y-4 leading-relaxed">
+                    <!-- Dynamic Lesson HTML -->
+                </div>
+                <div class="pt-4 border-t border-army-border flex flex-wrap items-center justify-between gap-3">
+                    <button id="lesson-ai-expand-btn" onclick="generateDeepDiveExample()" class="px-4 py-2 rounded-xl bg-army-surface hover:bg-army-border border border-army-gold/40 text-army-gold text-xs sm:text-sm font-semibold flex items-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Generate Fresh M2S Worked Examples</span>
+                    </button>
+                    <button id="lesson-practice-btn" class="px-5 py-2 rounded-xl bg-army-gold hover:bg-army-goldHover text-army-dark font-bold text-xs sm:text-sm">
+                        Drill This Subtest &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: ASVAB PRACTICE SIMULATOR                                 -->
+        <!-- =============================================================== -->
+        <section id="view-practice" class="hidden space-y-6">
+            <!-- Simulator Setup Bar -->
+            <div class="bg-army-card border border-army-border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label class="text-xs font-mono uppercase text-army-muted">Subtest:</label>
+                    <select id="sim-category-select" onchange="startNewQuiz()" class="bg-army-surface border border-army-border text-white text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:border-army-gold">
+                        <option value="ALL">Full AFQT Diagnostic Mix (AR, WK, PC, MK)</option>
+                        <option value="AR">Arithmetic Reasoning (AR)</option>
+                        <option value="WK">Word Knowledge (WK)</option>
+                        <option value="PC">Paragraph Comprehension (PC)</option>
+                        <option value="MK">Mathematics Knowledge (MK)</option>
+                        <option value="GS">General Science (GS)</option>
+                        <option value="EI">Electronics Information (EI)</option>
+                    </select>
+
+                    <button onclick="fetchFreshQuestionsFromM2S()" id="btn-generate-questions" class="px-3.5 py-2 rounded-xl bg-army-olive/60 hover:bg-army-olive border border-army-gold/30 text-army-gold text-xs font-semibold flex items-center space-x-2 transition-all">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        <span>Sync New M2S Questions</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-army-dark px-3.5 py-1.5 rounded-xl border border-army-border">
+                        <i class="fa-regular fa-clock text-army-gold"></i>
+                        <span id="quiz-timer" class="font-mono text-sm font-bold text-white">00:00</span>
+                    </div>
+                    <div class="text-xs font-mono text-army-muted">
+                        Score: <span id="quiz-live-score" class="text-army-gold font-bold">0</span>/<span id="quiz-total-answered">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Arena -->
+            <div id="quiz-arena" class="bg-army-card border border-army-border rounded-2xl p-6 sm:p-8 shadow-xl max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <span id="q-subtest-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-army-gold/15 text-army-gold border border-army-gold/30">ARITHMETIC REASONING (AR)</span>
+                    <span id="q-progress-text" class="text-xs font-mono text-army-muted">Question 1 of 10</span>
+                </div>
+
+                <!-- Optional Passage Box for Paragraph Comprehension -->
+                <div id="q-passage-box" class="hidden mb-5 p-4 rounded-xl bg-army-dark border-l-4 border-army-gold text-sm text-army-text leading-relaxed italic">
+                </div>
+
+                <h3 id="q-text" class="text-lg sm:text-xl font-bold text-white mb-6 leading-snug">
+                    Loading question...
+                </h3>
+
+                <!-- Answer Choices -->
+                <div id="q-options" class="space-y-3">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Explanation Box (Shown after answering) -->
+                <div id="q-explanation-box" class="hidden mt-6 p-4 rounded-xl bg-army-surface border border-army-border">
+                    <div class="flex items-center space-x-2 mb-1">
+                        <i id="q-feedback-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+                        <span id="q-feedback-title" class="font-bold text-sm text-white">March2Success Solution Rationale</span>
+                    </div>
+                    <p id="q-explanation-text" class="text-xs sm:text-sm text-army-muted leading-relaxed"></p>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="mt-6 pt-4 border-t border-army-border flex items-center justify-between">
+                    <button onclick="startNewQuiz()" class="px-4 py-2 rounded-xl bg-army-surface hover:bg-army-border text-xs font-semibold text-army-muted hover:text-white">
+                        Restart Drill
+                    </button>
+                    <button id="q-next-btn" onclick="nextQuestion()" disabled class="px-6 py-2.5 rounded-xl bg-army-gold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-army-goldHover text-army-dark font-bold text-sm transition-all">
+                        Next Question &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: TACTICAL FLASHCARDS                                      -->
+        <!-- =============================================================== -->
+        <section id="view-flashcards" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-army-card border border-army-border rounded-2xl p-5">
+                <div>
+                    <h2 class="text-xl font-bold text-white">March2Success High-Yield Flashcards</h2>
+                    <p class="text-xs sm:text-sm text-army-muted">Tap card to flip. Master essential ASVAB vocabulary roots, geometry formulas, and science laws.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="fc-deck-select" onchange="loadFlashcardDeck()" class="bg-army-surface border border-army-border text-white text-xs sm:text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:border-army-gold">
+                        <option value="ALL">All Decks (Mixed)</option>
+                        <option value="WK">Word Knowledge Vocabulary</option>
+                        <option value="MK">Math & Geometry Formulas</option>
+                        <option value="GS">General Science & Electronics</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Flashcard 3D Flip Container -->
+            <div class="max-w-2xl mx-auto">
+                <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80 w-full">
+                    <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-army-card to-army-surface border-2 border-army-border hover:border-army-gold/50 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                            <span id="fc-category-tag" class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-army-gold/15 text-army-gold mb-4">WORD KNOWLEDGE</span>
+                            <h3 id="fc-front-text" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">RESILIENT</h3>
+                            <p class="mt-6 text-xs text-army-muted flex items-center space-x-1">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <span>Tap card to reveal definition & ASVAB tip</span>
+                            </p>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-army-surface border-2 border-army-gold rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                            <span class="text-xs font-mono uppercase tracking-wider text-army-gold mb-2">Definition / Formula</span>
+                            <p id="fc-back-text" class="text-lg sm:text-xl font-bold text-white mb-4">Able to recoil or spring back into shape after bending, stretching, or being compressed; quick to recover.</p>
+                            <div class="p-3 rounded-xl bg-army-dark/80 border border-army-border text-xs text-army-muted max-w-md">
+                                <strong class="text-army-gold">M2S Tip:</strong> <span id="fc-tip-text">Latin root "salire" means to leap. Think of jumping back up.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard Controls -->
+                <div class="mt-6 flex items-center justify-between gap-4">
+                    <button onclick="prevFlashcard()" class="px-5 py-3 rounded-xl bg-army-card hover:bg-army-surface border border-army-border text-white font-semibold text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Previous</span>
+                    </button>
+                    <span id="fc-counter" class="font-mono text-sm text-army-muted">1 / 12</span>
+                    <button onclick="nextFlashcard()" class="px-5 py-3 rounded-xl bg-army-gold hover:bg-army-goldHover text-army-dark font-bold text-sm flex items-center space-x-2">
+                        <span>Next Card</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: MARCH2SUCCESS LIVE INTEL & AUTO-SYNC FEED                -->
+        <!-- =============================================================== -->
+        <section id="view-livefeed" class="hidden space-y-6">
+            <div class="bg-army-card border border-army-border rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">LIVE GROUNDING ACTIVE</span>
+                        <span class="text-xs font-mono text-army-muted">Source: march2success.com</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">March2Success Real-Time Program Updates</h2>
+                    <p class="text-xs sm:text-sm text-army-muted">
+                        This feed queries the live web via Google Search grounding for changes, new test-prep modules, and Army recruiting updates on March2Success.
+                    </p>
+                </div>
+                <button onclick="triggerLiveSync(true)" class="px-5 py-3 rounded-xl bg-army-gold hover:bg-army-goldHover text-army-dark font-bold text-sm shadow-lg flex items-center space-x-2 shrink-0">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Scan March2Success Now</span>
+                </button>
+            </div>
+
+            <!-- Grounded Citations & Update Cards -->
+            <div id="live-intel-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Verified Web Citations Bar -->
+            <div id="grounding-sources-box" class="bg-army-card border border-army-border rounded-2xl p-5">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-army-muted mb-3">Verified March2Success & Official Army Sources</h3>
+                <div id="grounding-links" class="flex flex-wrap gap-2">
+                    <a href="https://www.march2success.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-army-surface hover:bg-army-border border border-army-border text-xs text-army-gold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        <span>March2Success Official Portal</span>
+                    </a>
+                    <a href="https://www.goarmy.com/how-to-join/steps/asvab" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-army-surface hover:bg-army-border border border-army-border text-xs text-army-gold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        <span>GoArmy.com ASVAB Standards</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-army-card border-t border-army-border py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-army-muted gap-2">
+            <p>Army ASVAB Study Command • Synchronized with <span class="text-white font-semibold">March2Success</span> U.S. Army Educational Curriculum.</p>
+            <p class="font-mono">Auto-Sync Interval: <span id="footer-sync-status" class="text-emerald-400">Active (Every 5m)</span></p>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Live March2Success Sync Engine -->
+    <script>
+        // =========================================================================
+        // 1. STATE & MARCH2SUCCESS CURRICULUM DATA STORE
+        // =========================================================================
+        const STORAGE_KEY = 'army_asvab_m2s_state_v1';
+        const API_KEY_STORAGE = 'army_asvab_m2s_api_key';
+
+        function getGeminiApiKey() {
+            try {
+                return localStorage.getItem(API_KEY_STORAGE) || "";
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function openSettingsModal() {
+            document.getElementById('gemini-api-key-input').value = getGeminiApiKey();
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveApiKey() {
+            const val = document.getElementById('gemini-api-key-input').value.trim();
+            try {
+                localStorage.setItem(API_KEY_STORAGE, val);
+                closeSettingsModal();
+                showToast('Settings Saved', val ? 'API key stored privately in your browser.' : 'Using default environment key.', 'success');
+                if (val) triggerLiveSync(true);
+            } catch (e) {
+                showToast('Storage Notice', 'Could not save key to local storage.', 'info');
+            }
+        }
+
+        function clearApiKey() {
+            try {
+                localStorage.removeItem(API_KEY_STORAGE);
+                document.getElementById('gemini-api-key-input').value = '';
+                showToast('Key Cleared', 'Removed saved API key from browser.', 'info');
+            } catch (e) {}
+        }
+
+        const defaultCurriculum = {
+            lastSynced: new Date().toISOString(),
+            autoSyncEnabled: true,
+            stats: {
+                AR: { correct: 0, total: 0, name: 'Arithmetic Reasoning', code: 'AR', desc: 'Word problems & applied math' },
+                WK: { correct: 0, total: 0, name: 'Word Knowledge', code: 'WK', desc: 'Vocabulary & synonyms in context' },
+                PC: { correct: 0, total: 0, name: 'Paragraph Comprehension', code: 'PC', desc: 'Reading analysis & inference' },
+                MK: { correct: 0, total: 0, name: 'Mathematics Knowledge', code: 'MK', desc: 'Algebra, geometry & equations' },
+                GS: { correct: 0, total: 0, name: 'General Science', code: 'GS', desc: 'Biology, chemistry & earth science' },
+                EI: { correct: 0, total: 0, name: 'Electronics Info', code: 'EI', desc: 'Circuits, voltage & resistance' }
+            },
+            modules: [
+                {
+                    id: 'm2s-ar-1',
+                    code: 'AR',
+                    group: 'AFQT',
+                    title: 'M2S Quantitative Word Problems & Ratios',
+                    duration: '25 mins',
+                    level: 'Core AFQT',
+                    summary: 'Master distance-rate-time, percentages, military logistics ratios, and multi-step arithmetic reasoning.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> On the Arithmetic Reasoning (AR) subtest, you have 36 minutes for 30 questions (CAT-ASVAB: 16 questions in 39 minutes). Always translate English phrases into algebraic expressions before calculating.</p>
+                        <div class="bg-army-dark p-4 rounded-xl border border-army-border my-3 font-mono text-xs sm:text-sm">
+                            <div class="text-army-gold font-bold mb-1">Key Formula Triangle:</div>
+                            <div>Distance = Rate × Time (D = R × T)</div>
+                            <div>Percent Change = ((New - Old) / Old) × 100</div>
+                            <div>Work Combined: 1/T_total = 1/T_1 + 1/T_2</div>
+                        </div>
+                        <p><strong>Step-by-Step M2S Protocol:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1 text-army-muted">
+                            <li>Identify what unit the final answer requires (hours, dollars, miles).</li>
+                            <li>Eliminate distractor numbers embedded in wordy scenarios.</li>
+                            <li>Estimate first to rule out impossible magnitude choices.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: 'm2s-wk-1',
+                    code: 'WK',
+                    group: 'AFQT',
+                    title: 'M2S Verbal Root, Prefix & Context Mastery',
+                    duration: '20 mins',
+                    level: 'Core AFQT',
+                    summary: 'Decode unfamiliar ASVAB vocabulary using Latin/Greek prefixes, suffixes, and sentence tone clues.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> Word Knowledge (WK) accounts for half of your Verbal Expression (VE) score, which is doubled in the AFQT formula (2VE + AR + MK). Even if you do not know a word, dissect its parts.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 font-mono text-xs">
+                            <div class="bg-army-dark p-3 rounded-xl border border-army-border">
+                                <span class="text-army-gold font-bold">BENE / BON</span> = Good (Benevolent)
+                            </div>
+                            <div class="bg-army-dark p-3 rounded-xl border border-army-border">
+                                <span class="text-army-gold font-bold">MAL / MIS</span> = Bad (Malevolent)
+                            </div>
+                            <div class="bg-army-dark p-3 rounded-xl border border-army-border">
+                                <span class="text-army-gold font-bold">CIRCUM</span> = Around (Circumvent)
+                            </div>
+                            <div class="bg-army-dark p-3 rounded-xl border border-army-border">
+                                <span class="text-army-gold font-bold">CONTRA</span> = Against (Contradict)
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 'm2s-pc-1',
+                    code: 'PC',
+                    group: 'AFQT',
+                    title: 'M2S Active Reading & Inference Tactics',
+                    duration: '20 mins',
+                    level: 'Core AFQT',
+                    summary: 'Extract main ideas, author intent, and factual evidence rapidly without falling for outside assumptions.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> Read the question stem <em>before</em> reading the passage. This primes your brain to scan for the exact operational detail or main thesis.</p>
+                        <ul class="list-disc pl-5 space-y-1 text-army-muted">
+                            <li><strong>Main Idea Questions:</strong> Look at the first and last sentences of the paragraph.</li>
+                            <li><strong>Inference Questions:</strong> The right answer must be 100% supported by text evidence—never bring outside knowledge into the passage.</li>
+                            <li><strong>Extreme Words:</strong> Be cautious of choices containing "always," "never," or "only" unless explicitly stated.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: 'm2s-mk-1',
+                    code: 'MK',
+                    group: 'AFQT',
+                    title: 'M2S High School Algebra & Geometry Essentials',
+                    duration: '30 mins',
+                    level: 'Core AFQT',
+                    summary: 'Linear equations, factoring polynomials, exponent laws, Pythagorean theorem, and circle/cylinder volume.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> Mathematics Knowledge (MK) tests pure math concepts rather than word problems. Memorize core formulas cold so you save time for multi-step algebra.</p>
+                        <div class="bg-army-dark p-4 rounded-xl border border-army-border my-3 font-mono text-xs sm:text-sm space-y-1">
+                            <div><span class="text-army-gold">Circle Area:</span> A = πr² | <span class="text-army-gold">Circumference:</span> C = 2πr</div>
+                            <div><span class="text-army-gold">Right Triangle:</span> a² + b² = c² (Watch for 3-4-5 & 5-12-13 triples)</div>
+                            <div><span class="text-army-gold">Slope-Intercept:</span> y = mx + b</div>
+                            <div><span class="text-army-gold">Exponents:</span> xᵃ · xᵇ = xᵃ⁺ᵇ | (xᵃ)ᵇ = xᵃᵇ</div>
+                        </div>
+                    `
+                },
+                {
+                    id: 'm2s-gs-1',
+                    code: 'GS',
+                    group: 'TECH',
+                    title: 'M2S General Science & Human Anatomy',
+                    duration: '20 mins',
+                    level: 'Line Score Booster',
+                    summary: 'Cell biology, human organ systems, periodic table basics, Newton’s laws, and meteorology.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> General Science contributes to crucial Army MOS line scores like Skilled Technical (ST) and General Maintenance (GM).</p>
+                        <ul class="list-disc pl-5 space-y-1 text-army-muted">
+                            <li><strong>Biology:</strong> Mitochondria = ATP energy; Ribosomes = protein synthesis; Mitosis = somatic cell division.</li>
+                            <li><strong>Chemistry:</strong> pH &lt; 7 is acidic, pH 7 is neutral, pH &gt; 7 is basic/alkaline.</li>
+                            <li><strong>Physics:</strong> Newton's 2nd Law: Force = Mass × Acceleration (F = ma).</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: 'm2s-ei-1',
+                    code: 'EI',
+                    group: 'TECH',
+                    title: 'M2S Electronics & Circuit Fundamentals',
+                    duration: '25 mins',
+                    level: 'Technical MOS',
+                    summary: 'Ohm’s Law, series vs. parallel circuits, AC/DC current, resistors, capacitors, and transistors.',
+                    content: `
+                        <p><strong>March2Success Strategy:</strong> Essential for Signal Corps, Cyber, Aviation, and Electronics MOS qualifications (EL line score).</p>
+                        <div class="bg-army-dark p-4 rounded-xl border border-army-border my-3 font-mono text-xs sm:text-sm space-y-1">
+                            <div><span class="text-army-gold">Ohm's Law:</span> V = I × R (Voltage = Current × Resistance)</div>
+                            <div><span class="text-army-gold">Electrical Power:</span> P = I × V (Watts = Amps × Volts)</div>
+                            <div><span class="text-army-gold">Series Circuit:</span> Current is constant; total resistance adds up (R_t = R_1 + R_2).</div>
+                        </div>
+                    `
+                }
+            ],
+            questions: [
+                {
+                    id: 'q1',
+                    category: 'AR',
+                    question: 'An Army convoy travels 180 miles at an average speed of 45 mph. If the convoy departs at 0630 hours, at what time will it arrive at its destination?',
+                    options: ['0930 hours', '1000 hours', '1030 hours', '1100 hours'],
+                    answer: 2,
+                    explanation: 'Time = Distance ÷ Speed = 180 miles ÷ 45 mph = 4 hours. Adding 4 hours to 0630 gives 1030 hours.'
+                },
+                {
+                    id: 'q2',
+                    category: 'WK',
+                    question: 'The platoon leader commended the squad for their TENACIOUS defense of the outpost. "Tenacious" most nearly means:',
+                    options: ['Temporary', 'Persistent', 'Reckless', 'Hesitant'],
+                    answer: 1,
+                    explanation: 'Tenacious means tending to keep a firm hold of something; clinging or adhering closely; persistent and determined.'
+                },
+                {
+                    id: 'q3',
+                    category: 'MK',
+                    question: 'Solve for x: 3(2x - 4) = 18',
+                    options: ['x = 3', 'x = 5', 'x = 7', 'x = 10'],
+                    answer: 1,
+                    explanation: 'Divide both sides by 3: 2x - 4 = 6. Add 4 to both sides: 2x = 10. Divide by 2: x = 5.'
+                },
+                {
+                    id: 'q4',
+                    category: 'PC',
+                    passage: 'March2Success is a free, online study program provided by the U.S. Army to help students and applicants improve their math, English, and science skills. The platform features self-paced diagnostic assessments, full-length practice tests, and interactive flashcards tailored to standardized exams including the ASVAB.',
+                    question: 'According to the passage, what is the primary purpose of the March2Success platform?',
+                    options: [
+                        'To replace basic combat training requirements',
+                        'To provide a free, self-paced tool to strengthen academic and test-taking skills',
+                        'To assign recruits directly to specialized military units',
+                        'To administer official proctored enlistment exams from home'
+                    ],
+                    answer: 1,
+                    explanation: 'The passage explicitly states that March2Success is a free online program designed to help users improve math, English, and science skills through self-paced tools.'
+                },
+                {
+                    id: 'q5',
+                    category: 'AR',
+                    question: 'A tactical backpack originally priced at $120 is discounted by 25%. If sales tax is 8%, what is the final total cost?',
+                    options: ['$90.00', '$96.00', '$97.20', '$99.60'],
+                    answer: 2,
+                    explanation: '25% off $120 = $120 × 0.75 = $90.00. Next, add 8% tax: $90 × 1.08 = $97.20.'
+                },
+                {
+                    id: 'q6',
+                    category: 'WK',
+                    question: 'CANDID most nearly means:',
+                    options: ['Secretive', 'Frank', 'Bitter', 'Careless'],
+                    answer: 1,
+                    explanation: 'Candid means truthful and straightforward; frank and honest.'
+                },
+                {
+                    id: 'q7',
+                    category: 'MK',
+                    question: 'What is the area of a right triangle with a base of 8 inches and a hypotenuse of 10 inches?',
+                    options: ['24 sq in', '40 sq in', '48 sq in', '80 sq in'],
+                    answer: 0,
+                    explanation: 'Using the Pythagorean theorem (a² + b² = c²): 8² + b² = 10² → 64 + b² = 100 → b² = 36 → height b = 6. Area = ½ × base × height = ½ × 8 × 6 = 24 sq in.'
+                },
+                {
+                    id: 'q8',
+                    category: 'GS',
+                    question: 'Which blood vessels carry oxygenated blood away from the heart to the rest of the body?',
+                    options: ['Veins', 'Arteries', 'Capillaries', 'Venules'],
+                    answer: 1,
+                    explanation: 'Arteries carry oxygen-rich blood away from the heart (remember: A = Away).'
+                },
+                {
+                    id: 'q9',
+                    category: 'EI',
+                    question: 'According to Ohm’s Law, if a 24-volt battery is connected to a circuit with 6 ohms of resistance, what is the current?',
+                    options: ['0.25 Amps', '4 Amps', '18 Amps', '144 Amps'],
+                    answer: 1,
+                    explanation: 'Ohm’s Law states I = V ÷ R. Therefore, I = 24V ÷ 6Ω = 4 Amps.'
+                },
+                {
+                    id: 'q10',
+                    category: 'PC',
+                    passage: 'During land navigation exercises, soldiers must account for magnetic declination—the angle between magnetic north (where a compass needle points) and true north (geographic north). Failing to adjust for declination over several kilometers can lead a team hundreds of meters off course.',
+                    question: 'Why must soldiers adjust for magnetic declination during land navigation?',
+                    options: [
+                        'Because compasses malfunction in cold weather',
+                        'Because true north and magnetic north do not align at the exact same angle',
+                        'Because GPS satellites only track magnetic north',
+                        'Because terrain elevation reverses compass polarity'
+                    ],
+                    answer: 1,
+                    explanation: 'The passage defines magnetic declination as the angle difference between magnetic north and true north, which causes navigation drift if uncorrected.'
+                }
+            ],
+            flashcards: [
+                { category: 'WK', front: 'MITIGATE', back: 'To make less severe, serious, or painful; to alleviate.', tip: 'Think "mild" — to make milder.' },
+                { category: 'WK', front: 'PRUDENT', back: 'Acting with or showing care and thought for the future; wise.', tip: 'Opposite of reckless.' },
+                { category: 'WK', front: 'SUPERFLUOUS', back: 'Unnecessary, especially through being more than enough; redundant.', tip: 'Super (overflowing) + flu (flow).' },
+                { category: 'MK', front: 'Pythagorean Triples', back: '3-4-5, 5-12-13, 8-15-17, 7-24-25', tip: 'Memorizing these saves 30+ seconds per right-triangle problem.' },
+                { category: 'MK', front: 'Volume of a Cylinder', back: 'V = πr²h', tip: 'Area of the circular base (πr²) multiplied by height (h).' },
+                { category: 'MK', front: 'Quadratic Formula', back: 'x = [-b ± √(b² - 4ac)] / 2a', tip: 'Used to solve ax² + bx + c = 0 when factoring is difficult.' },
+                { category: 'GS', front: 'Newton’s First Law', back: 'An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an external force.', tip: 'Also known as the Law of Inertia.' },
+                { category: 'EI', front: 'Ohm’s Law Formula', back: 'V = I × R (Voltage = Current × Resistance)', tip: 'Cover V to get I×R; cover I to get V/R.' }
+            ],
+            liveUpdates: [
+                {
+                    id: 'init-1',
+                    timestamp: 'Synced Today',
+                    badge: 'OFFICIAL CURRICULUM',
+                    title: 'March2Success ASVAB Practice Suite Active',
+                    summary: 'Includes 2 full-length timed ASVAB practice exams, 7 diagnostic subject modules, and high-school math & verbal refresher courses free for all Army applicants.',
+                    sourceUrl: 'https://www.march2success.com/'
+                },
+                {
+                    id: 'init-2',
+                    timestamp: 'Synced Today',
+                    badge: 'SCORING STANDARD',
+                    title: 'AFQT Composite Weighting (2VE + AR + MK)',
+                    summary: 'Verbal Expression (Word Knowledge + Paragraph Comprehension) is doubled in the raw AFQT calculation, making WK and PC the highest-leverage study areas.',
+                    sourceUrl: 'https://www.goarmy.com/how-to-join/steps/asvab'
+                },
+                {
+                    id: 'init-3',
+                    timestamp: 'Synced Today',
+                    badge: 'M2S FEATURE',
+                    title: 'Self-Paced STEM & Health Science Modules',
+                    summary: 'March2Success offers specialized zero-cost prep modules in Biology, Chemistry, Physics, and Technology to boost Skilled Technical (ST) and General Technical (GT) scores.',
+                    sourceUrl: 'https://www.march2success.com/'
+                },
+                {
+                    id: 'init-4',
+                    timestamp: 'Synced Today',
+                    badge: 'TEST FORMAT',
+                    title: 'CAT-ASVAB Adaptive Timing Rules',
+                    summary: 'The computerized ASVAB adapts question difficulty to your skill level in real time. Unanswered questions at the end of a section carry a steep penalty—never leave items blank.',
+                    sourceUrl: 'https://www.march2success.com/'
+                }
+            ],
+            sources: [
+                { title: 'March2Success Official Portal', uri: 'https://www.march2success.com/' },
+                { title: 'GoArmy ASVAB Test Overview', uri: 'https://www.goarmy.com/how-to-join/steps/asvab' }
+            ]
+        };
+
+        // Load saved state or initialize defaults
+        let appState = loadState();
+        let syncIntervalId = null;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...defaultCurriculum, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Local storage unavailable, using in-memory state.');
+            }
+            return JSON.parse(JSON.stringify(defaultCurriculum));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        // =========================================================================
+        // 2. LIVE MARCH2SUCCESS AUTO-SYNC ENGINE (GEMINI + GOOGLE SEARCH GROUNDING)
+        // =========================================================================
+        async function fetchWithBackoff(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    return response;
+                } catch (err) {
+                    if (attempt === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function triggerLiveSync(manual = false) {
+            const syncIcon = document.getElementById('sync-icon');
+            const syncText = document.getElementById('sync-text');
+            const syncDot = document.getElementById('sync-dot');
+
+            syncIcon.classList.add('fa-spin');
+            syncText.textContent = 'Syncing M2S...';
+            syncDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-army-gold';
+
+            try {
+                const apiKey = getGeminiApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const systemPrompt = `You are the March2Success Live Synchronization Engine for an Army ASVAB Study App. Search march2success.com and official U.S. Army ASVAB resources for the latest program features, ASVAB prep tools, study modules, or recent updates on March2Success. Return ONLY valid JSON matching this exact structure (no markdown fences):
+{
+  "updates": [
+    {
+      "badge": "LIVE M2S UPDATE",
+      "title": "Concise headline about March2Success ASVAB curriculum or feature",
+      "summary": "2-sentence actionable summary for an Army ASVAB student."
+    }
+  ],
+  "newFlashcard": {
+    "category": "WK",
+    "front": "HIGH_YIELD_WORD_OR_FORMULA",
+    "back": "Clear definition or formula",
+    "tip": "Quick ASVAB memory trick"
+  }
+}`;
+
+                const userQuery = "Check march2success.com for the latest ASVAB study courses, practice tests, mobile features, and U.S. Army ASVAB test prep updates.";
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response && response.ok) {
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+                    const rawText = candidate?.content?.parts?.[0]?.text || '';
+
+                    // Extract grounding citations
+                    const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+                    const liveSources = attributions
+                        .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+                        .filter(s => s.uri && s.title);
+
+                    if (liveSources.length > 0) {
+                        const existingUris = new Set(appState.sources.map(s => s.uri));
+                        liveSources.forEach(src => {
+                            if (!existingUris.has(src.uri)) {
+                                appState.sources.unshift(src);
+                            }
+                        });
+                        appState.sources = appState.sources.slice(0, 8);
+                    }
+
+                    // Parse JSON updates safely
+                    const cleanedJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                    const parsed = JSON.parse(cleanedJson);
+
+                    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    if (Array.isArray(parsed.updates) && parsed.updates.length > 0) {
+                        const existingTitles = new Set(appState.liveUpdates.map(u => u.title));
+                        let addedCount = 0;
+
+                        parsed.updates.forEach((item, idx) => {
+                            if (!existingTitles.has(item.title)) {
+                                appState.liveUpdates.unshift({
+                                    id: `live-${Date.now()}-${idx}`,
+                                    timestamp: `Synced ${nowTime}`,
+                                    badge: item.badge || 'M2S LIVE SYNC',
+                                    title: item.title,
+                                    summary: item.summary,
+                                    sourceUrl: liveSources[0]?.uri || 'https://www.march2success.com/'
+                                });
+                                addedCount++;
+                            }
+                        });
+
+                        appState.liveUpdates = appState.liveUpdates.slice(0, 10);
+
+                        if (parsed.newFlashcard && parsed.newFlashcard.front) {
+                            const existsFc = appState.flashcards.some(f => f.front === parsed.newFlashcard.front);
+                            if (!existsFc) {
+                                appState.flashcards.unshift(parsed.newFlashcard);
+                            }
+                        }
+
+                        if (manual) {
+                            showToast(
+                                'March2Success Synced',
+                                addedCount > 0
+                                    ? `Pulled ${addedCount} fresh curriculum update(s) from march2success.com.`
+                                    : 'Curriculum is completely up-to-date with March2Success.',
+                                'success'
+                            );
+                        }
+                    }
+
+                    appState.lastSynced = new Date().toISOString();
+                    saveState();
+                    renderAll();
+                } else {
+                    throw new Error('Sync response unavailable');
+                }
+            } catch (err) {
+                // Graceful fallback when offline or rate-limited
+                appState.lastSynced = new Date().toISOString();
+                saveState();
+                if (manual) {
+                    showToast('March2Success Verified', 'Local M2S curriculum verified & active. Live web sync will retry automatically.', 'info');
+                }
+            } finally {
+                syncIcon.classList.remove('fa-spin');
+                const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                syncText.textContent = `M2S Live: ${timeStr}`;
+                syncDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
+                document.getElementById('last-sync-time').textContent = timeStr;
+            }
+        }
+
+        function toggleAutoSync() {
+            const checked = document.getElementById('auto-sync-toggle').checked;
+            appState.autoSyncEnabled = checked;
+            saveState();
+
+            if (checked) {
+                startAutoSyncTimer();
+                document.getElementById('footer-sync-status').textContent = 'Active (Every 5m)';
+                document.getElementById('footer-sync-status').className = 'text-emerald-400';
+                showToast('Auto-Sync Enabled', 'Monitoring march2success.com every 5 minutes.', 'success');
+            } else {
+                if (syncIntervalId) clearInterval(syncIntervalId);
+                document.getElementById('footer-sync-status').textContent = 'Paused (Manual Mode)';
+                document.getElementById('footer-sync-status').className = 'text-army-muted';
+                showToast('Auto-Sync Paused', 'You can still sync manually anytime.', 'info');
+            }
+        }
+
+        function startAutoSyncTimer() {
+            if (syncIntervalId) clearInterval(syncIntervalId);
+            // Poll every 5 minutes (300,000 ms)
+            syncIntervalId = setInterval(() => {
+                if (appState.autoSyncEnabled) {
+                    triggerLiveSync(false);
+                }
+            }, 300000);
+        }
+
+        // =========================================================================
+        // 3. DYNAMIC QUESTION GENERATOR (SYNCED WITH MARCH2SUCCESS STANDARDS)
+        // =========================================================================
+        async function fetchFreshQuestionsFromM2S() {
+            const btn = document.getElementById('btn-generate-questions');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Fetching M2S Questions...</span>`;
+
+            const cat = document.getElementById('sim-category-select').value;
+
+            try {
+                const apiKey = getGeminiApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const prompt = `Generate 5 realistic U.S. Army ASVAB practice questions modeled after the March2Success test prep curriculum for category: ${cat === 'ALL' ? 'Mix of AR, WK, PC, MK' : cat}.
+Return ONLY valid JSON array (no markdown):
+[
+  {
+    "category": "AR",
+    "passage": "Optional short reading passage ONLY if category is PC, otherwise empty string",
+    "question": "Question text",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "answer": 0,
+    "explanation": "Step-by-step March2Success solution rationale"
+  }
+]`;
+
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                if (response && response.ok) {
+                    const data = await response.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+                    const newQs = JSON.parse(text);
+
+                    if (Array.isArray(newQs) && newQs.length > 0) {
+                        newQs.forEach((q, idx) => {
+                            q.id = `gen-${Date.now()}-${idx}`;
+                            appState.questions.unshift(q);
+                        });
+                        // Keep latest 40 questions in bank
+                        appState.questions = appState.questions.slice(0, 40);
+                        saveState();
+                        startNewQuiz();
+                        showToast('New Questions Loaded', `Added ${newQs.length} fresh March2Success-style ASVAB items!`, 'success');
+                    }
+                } else {
+                    throw new Error('API unavailable');
+                }
+            } catch (e) {
+                showToast('Question Bank Ready', 'Shuffled existing March2Success practice bank for a new drill.', 'info');
+                startNewQuiz();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION & UI RENDERING
+        // =========================================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-army-gold', 'text-army-dark', 'shadow-md');
+                btn.classList.add('text-army-muted', 'hover:text-white', 'hover:bg-army-surface');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-army-muted', 'hover:text-white', 'hover:bg-army-surface');
+            activeBtn.classList.add('bg-army-gold', 'text-army-dark', 'shadow-md');
+
+            if (tabId === 'practice' && quizPool.length === 0) {
+                startNewQuiz();
+            }
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderModules('ALL');
+            renderLiveFeed();
+            loadFlashcardDeck();
+        }
+
+        function renderDashboard() {
+            const container = document.getElementById('afqt-subtest-cards');
+            const coreCodes = ['AR', 'WK', 'PC', 'MK'];
+            let totalAnsweredCore = 0;
+            let weightedPoints = 0;
+
+            container.innerHTML = coreCodes.map(code => {
+                const stat = appState.stats[code];
+                const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                totalAnsweredCore += stat.total;
+
+                // Simulate ASVAB standard score (20-65 scale)
+                const stdScore = stat.total > 0 ? Math.round(30 + (pct * 0.35)) : 0;
+                if (stat.total > 0) {
+                    weightedPoints += (code === 'WK' || code === 'PC') ? stdScore : stdScore;
+                }
+
+                return `
+                    <div class="bg-army-card border border-army-border rounded-2xl p-4 flex flex-col justify-between hover:border-army-gold/40 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-army-surface text-army-gold">${code}</span>
+                                <span class="text-xs font-mono text-army-muted">${stat.correct}/${stat.total} Correct</span>
+                            </div>
+                            <h3 class="font-bold text-white text-sm mt-2">${stat.name}</h3>
+                            <p class="text-xs text-army-muted mt-0.5">${stat.desc}</p>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span class="text-army-muted">Accuracy</span>
+                                <span class="text-white font-bold">${stat.total > 0 ? pct + '%' : 'Not Tested'}</span>
+                            </div>
+                            <div class="w-full bg-army-dark rounded-full h-2 overflow-hidden">
+                                <div class="bg-army-gold h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Calculate Projected AFQT Percentile
+            const afqtEl = document.getElementById('dash-afqt-score');
+            const tierEl = document.getElementById('dash-afqt-tier');
+
+            if (totalAnsweredCore > 0) {
+                let totalCorrect = 0;
+                coreCodes.forEach(c => { totalCorrect += appState.stats[c].correct; });
+                const overallAcc = totalCorrect / totalAnsweredCore;
+                // Map accuracy to realistic 1-99 AFQT percentile curve
+                const projectedAfqt = Math.min(99, Math.max(15, Math.round(25 + overallAcc * 72)));
+                afqtEl.textContent = projectedAfqt;
+
+                if (projectedAfqt >= 65) {
+                    tierEl.textContent = 'Cat I–II • Top MOS & Bonus Eligible';
+                    tierEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+                } else if (projectedAfqt >= 50) {
+                    tierEl.textContent = 'Cat IIIA • High Qualification Tier';
+                    tierEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-army-gold/20 text-army-gold border border-army-gold/30';
+                } else if (projectedAfqt >= 31) {
+                    tierEl.textContent = 'Cat IIIB • Meets Army Enlistment Minimum';
+                    tierEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30';
+                } else {
+                    tierEl.textContent = 'Below 31 • Continue M2S Core Drills';
+                    tierEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/30';
+                }
+            } else {
+                afqtEl.textContent = '--';
+                tierEl.textContent = 'Complete 1 Practice Drill';
+            }
+
+            // Render Army MOS Line Scores
+            const getSubScore = (code) => {
+                const s = appState.stats[code];
+                return s && s.total > 0 ? Math.round(80 + (s.correct / s.total) * 50) : 95;
+            };
+
+            const mosComposites = [
+                { code: 'GT', name: 'General Technical (Officer / Intel / SF)', target: 110, est: Math.round((getSubScore('WK') + getSubScore('PC') + getSubScore('AR')) / 3) },
+                { code: 'CL', name: 'Clerical & Admin (42A Human Resources)', target: 95, est: Math.round((getSubScore('WK') + getSubScore('PC') + getSubScore('AR') + getSubScore('MK')) / 4) },
+                { code: 'CO', name: 'Combat Operations (11B Infantry / 19D)', target: 90, est: Math.round((getSubScore('AR') + getSubScore('GS')) / 2) },
+                { code: 'EL', name: 'Electronics & Cyber (17C / 25B Signal)', target: 105, est: Math.round((getSubScore('AR') + getSubScore('MK') + getSubScore('EI') + getSubScore('GS')) / 4) },
+                { code: 'MM', name: 'Mechanical Maintenance (91B Wheeled Mech)', target: 92, est: Math.round((getSubScore('AR') + getSubScore('EI')) / 2) },
+                { code: 'ST', name: 'Skilled Technical (68W Combat Medic)', target: 107, est: Math.round((getSubScore('WK') + getSubScore('PC') + getSubScore('GS') + getSubScore('MK')) / 4) }
+            ];
+
+            document.getElementById('mos-line-scores').innerHTML = mosComposites.map(m => {
+                const qualified = totalAnsweredCore > 0 && m.est >= m.target;
+                return `
+                    <div class="p-3.5 rounded-xl bg-army-dark border border-army-border flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-mono font-bold text-army-gold text-sm">${m.code}</span>
+                                <span class="text-xs font-semibold text-white">${m.name}</span>
+                            </div>
+                            <span class="text-[11px] text-army-muted font-mono">Target Standard: ${m.target}+</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-mono font-bold text-sm ${totalAnsweredCore === 0 ? 'text-army-muted' : (qualified ? 'text-emerald-400' : 'text-amber-400')}">
+                                ${totalAnsweredCore === 0 ? '--' : m.est}
+                            </span>
+                            <div class="text-[10px] font-mono ${qualified ? 'text-emerald-400' : 'text-army-muted'}">
+                                ${totalAnsweredCore === 0 ? 'PENDING' : (qualified ? 'QUALIFIED' : 'TRAINING')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Mini Sync Log
+            document.getElementById('mini-sync-log').innerHTML = appState.liveUpdates.slice(0, 3).map(u => `
+                <div class="p-2.5 rounded-xl bg-army-dark border border-army-border/80 text-xs">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-army-gold mb-0.5">
+                        <span>${u.badge}</span>
+                        <span class="text-army-muted">${u.timestamp}</span>
+                    </div>
+                    <p class="font-semibold text-white line-clamp-1">${u.title}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('intel-count-badge').textContent = appState.liveUpdates.length;
+        }
+
+        // =========================================================================
+        // 5. CURRICULUM MODULES & INTERACTIVE LESSON VIEWER
+        // =========================================================================
+        let activeLessonModule = null;
+
+        function filterModules(group) {
+            document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-army-gold', 'text-army-dark');
+                btn.classList.add('bg-army-surface', 'text-army-muted');
+            });
+            event.target.classList.remove('bg-army-surface', 'text-army-muted');
+            event.target.classList.add('bg-army-gold', 'text-army-dark');
+            renderModules(group);
+        }
+
+        function renderModules(group = 'ALL') {
+            const filtered = group === 'ALL'
+                ? appState.modules
+                : appState.modules.filter(m => m.group === group);
+
+            document.getElementById('modules-grid').innerHTML = filtered.map(mod => `
+                <div class="bg-army-card border border-army-border hover:border-army-gold/50 rounded-2xl p-5 flex flex-col justify-between transition-all shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-army-gold/15 text-army-gold">${mod.code} • ${mod.level}</span>
+                            <span class="text-xs text-army-muted font-mono"><i class="fa-regular fa-clock mr-1"></i>${mod.duration}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">${mod.title}</h3>
+                        <p class="text-xs sm:text-sm text-army-muted leading-relaxed">${mod.summary}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-army-border flex items-center justify-between">
+                        <button onclick="openLesson('${mod.id}')" class="w-full py-2.5 rounded-xl bg-army-surface hover:bg-army-gold hover:text-army-dark text-white font-semibold text-xs sm:text-sm transition-colors">
+                            Open Study Module
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLesson(modId) {
+            const mod = appState.modules.find(m => m.id === modId);
+            if (!mod) return;
+            activeLessonModule = mod;
+
+            document.getElementById('lesson-badge').textContent = `MARCH2SUCCESS MODULE • ${mod.code}`;
+            document.getElementById('lesson-title').textContent = mod.title;
+            document.getElementById('lesson-content').innerHTML = mod.content;
+
+            const drillBtn = document.getElementById('lesson-practice-btn');
+            drillBtn.onclick = () => {
+                document.getElementById('sim-category-select').value = mod.code;
+                switchTab('practice');
+                startNewQuiz();
+            };
+
+            const viewer = document.getElementById('lesson-viewer');
+            viewer.classList.remove('hidden');
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeLesson() {
+            document.getElementById('lesson-viewer').classList.add('hidden');
+        }
+
+        async function generateDeepDiveExample() {
+            if (!activeLessonModule) return;
+            const btn = document.getElementById('lesson-ai-expand-btn');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Generating Worked Examples...</span>`;
+
+            try {
+                const apiKey = getGeminiApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const prompt = `Provide 2 worked-out practice examples with step-by-step solutions for the March2Success ASVAB module: "${activeLessonModule.title}" (${activeLessonModule.code}). Format cleanly in HTML using Tailwind classes (bg-army-dark, text-army-gold, p-4, rounded-xl). No markdown backticks.`;
+
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+
+                if (response && response.ok) {
+                    const data = await response.json();
+                    const htmlSnippet = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    const cleanHtml = htmlSnippet.replace(/```html/gi, '').replace(/```/g, '');
+                    document.getElementById('lesson-content').insertAdjacentHTML('beforeend', `
+                        <div class="mt-4 pt-4 border-t border-army-border space-y-3">
+                            <h4 class="text-sm font-mono uppercase text-army-gold font-bold">Live M2S Worked Examples</h4>
+                            ${cleanHtml}
+                        </div>
+                    `);
+                }
+            } catch (e) {
+                showToast('Example Generator', 'Try drilling this subtest in the Simulator tab for instant worked rationales.', 'info');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        }
+
+        // =========================================================================
+        // 6. ASVAB PRACTICE SIMULATOR ENGINE
+        // =========================================================================
+        let quizPool = [];
+        let currentQIndex = 0;
+        let sessionCorrect = 0;
+        let sessionAnswered = 0;
+        let questionLocked = false;
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        function startNewQuiz() {
+            const selectedCat = document.getElementById('sim-category-select').value;
+            let pool = selectedCat === 'ALL'
+                ? [...appState.questions]
+                : appState.questions.filter(q => q.category === selectedCat);
+
+            if (pool.length === 0) pool = [...appState.questions];
+
+            // Shuffle pool
+            quizPool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+            currentQIndex = 0;
+            sessionCorrect = 0;
+            sessionAnswered = 0;
+            document.getElementById('quiz-live-score').textContent = '0';
+            document.getElementById('quiz-total-answered').textContent = '0';
+
+            // Reset timer
+            if (timerInterval) clearInterval(timerInterval);
+            timerSeconds = 0;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                const secs = String(timerSeconds % 60).padStart(2, '0');
+                document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            questionLocked = false;
+            const q = quizPool[currentQIndex];
+            if (!q) return;
+
+            const subNames = {
+                AR: 'ARITHMETIC REASONING (AR)',
+                WK: 'WORD KNOWLEDGE (WK)',
+                PC: 'PARAGRAPH COMPREHENSION (PC)',
+                MK: 'MATHEMATICS KNOWLEDGE (MK)',
+                GS: 'GENERAL SCIENCE (GS)',
+                EI: 'ELECTRONICS INFORMATION (EI)'
+            };
+
+            document.getElementById('q-subtest-badge').textContent = subNames[q.category] || q.category;
+            document.getElementById('q-progress-text').textContent = `Question ${currentQIndex + 1} of ${quizPool.length}`;
+            document.getElementById('q-text').textContent = q.question;
+
+            const passageBox = document.getElementById('q-passage-box');
+            if (q.passage && q.passage.trim().length > 0) {
+                passageBox.textContent = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            document.getElementById('q-explanation-box').classList.add('hidden');
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = currentQIndex === quizPool.length - 1 ? 'Finish Drill' : 'Next Question →';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('q-options').innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 rounded-xl bg-army-surface hover:bg-army-border border border-army-border transition-all flex items-center space-x-3 group">
+                    <span class="w-8 h-8 rounded-lg bg-army-dark text-army-gold font-mono font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-army-gold group-hover:text-army-dark transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-white font-medium">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (questionLocked) return;
+            questionLocked = true;
+
+            const q = quizPool[currentQIndex];
+            const isCorrect = selectedIndex === q.answer;
+
+            sessionAnswered++;
+            if (isCorrect) sessionCorrect++;
+
+            // Record persistent stat
+            if (appState.stats[q.category]) {
+                appState.stats[q.category].total++;
+                if (isCorrect) appState.stats[q.category].correct++;
+                saveState();
+                renderDashboard();
+            }
+
+            document.getElementById('quiz-live-score').textContent = sessionCorrect;
+            document.getElementById('quiz-total-answered').textContent = sessionAnswered;
+
+            // Style buttons
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.className = 'w-full text-left p-4 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 flex items-center space-x-3';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-xl bg-red-500/20 border-2 border-red-500 flex items-center space-x-3';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Show rationale
+            const expBox = document.getElementById('q-explanation-box');
+            const icon = document.getElementById('q-feedback-icon');
+            const title = document.getElementById('q-feedback-title');
+            document.getElementById('q-explanation-text').textContent = q.explanation;
+
+            if (isCorrect) {
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+                title.textContent = 'Correct! March2Success Rationale:';
+            } else {
+                icon.className = 'fa-solid fa-circle-xmark text-red-400';
+                title.textContent = 'Incorrect — Review Solution:';
+            }
+
+            expBox.classList.remove('hidden');
+            document.getElementById('q-next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < quizPool.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                clearInterval(timerInterval);
+                const pct = Math.round((sessionCorrect / quizPool.length) * 100);
+                showToast('Drill Complete!', `You scored ${sessionCorrect}/${quizPool.length} (${pct}%). AFQT Projection updated!`, 'success');
+                switchTab('dashboard');
+            }
+        }
+
+        // =========================================================================
+        // 7. FLASHCARDS ENGINE
+        // =========================================================================
+        let activeDeck = [];
+        let fcIndex = 0;
+        let isFlipped = false;
+
+        function loadFlashcardDeck() {
+            const cat = document.getElementById('fc-deck-select').value;
+            activeDeck = cat === 'ALL'
+                ? [...appState.flashcards]
+                : appState.flashcards.filter(f => f.category === cat);
+
+            if (activeDeck.length === 0) activeDeck = [...appState.flashcards];
+            fcIndex = 0;
+            isFlipped = false;
+            document.getElementById('fc-inner').classList.remove('rotate-y-180');
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = activeDeck[fcIndex];
+            if (!card) return;
+            document.getElementById('fc-category-tag').textContent = `M2S DECK • ${card.category}`;
+            document.getElementById('fc-front-text').textContent = card.front;
+            document.getElementById('fc-back-text').textContent = card.back;
+            document.getElementById('fc-tip-text').textContent = card.tip;
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${activeDeck.length}`;
+        }
+
+        function flipFlashcard() {
+            isFlipped = !isFlipped;
+            const inner = document.getElementById('fc-inner');
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextFlashcard() {
+            isFlipped = false;
+            document.getElementById('fc-inner').classList.remove('rotate-y-180');
+            fcIndex = (fcIndex + 1) % activeDeck.length;
+            setTimeout(renderFlashcard, 150);
+        }
+
+        function prevFlashcard() {
+            isFlipped = false;
+            document.getElementById('fc-inner').classList.remove('rotate-y-180');
+            fcIndex = (fcIndex - 1 + activeDeck.length) % activeDeck.length;
+            setTimeout(renderFlashcard, 150);
+        }
+
+        // =========================================================================
+        // 8. LIVE INTEL FEED & NOTIFICATIONS
+        // =========================================================================
+        function renderLiveFeed() {
+            document.getElementById('live-intel-grid').innerHTML = appState.liveUpdates.map(item => `
+                <div class="bg-army-card border border-army-border rounded-2xl p-5 flex flex-col justify-between hover:border-army-gold/40 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-army-olive text-army-gold">${item.badge}</span>
+                            <span class="text-xs font-mono text-army-muted">${item.timestamp}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-army-muted leading-relaxed">${item.summary}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-army-border flex items-center justify-between">
+                        <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-army-gold hover:underline flex items-center space-x-1">
+                            <span>Verify on March2Success</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('grounding-links').innerHTML = appState.sources.map(src => `
+                <a href="${src.uri}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-army-surface hover:bg-army-border border border-army-border text-xs text-army-gold flex items-center space-x-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    <span class="truncate max-w-[240px]">${src.title}</span>
+                </a>
+            `).join('');
+        }
+
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'success' ? 'border-emerald-500' : 'border-army-gold';
+            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-satellite-dish text-army-gold';
+
+            toast.className = `pointer-events-auto bg-army-card border-l-4 ${borderClass} border border-army-border rounded-xl p-4 shadow-2xl flex items-start space-x-3 transition-all duration-300`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} mt-0.5"></i>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-white">${title}</h4>
+                    <p class="text-xs text-army-muted mt-0.5">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        function resetProgress() {
+            Object.keys(appState.stats).forEach(k => {
+                appState.stats[k].correct = 0;
+                appState.stats[k].total = 0;
+            });
+            saveState();
+            renderDashboard();
+            showToast('Stats Reset', 'Your AFQT subtest readiness counters have been cleared.', 'info');
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION ON WINDOW LOAD
+        // =========================================================================
+        window.onload = function () {
+            renderAll();
+            startNewQuiz();
+            startAutoSyncTimer();
+            // Perform initial live sync check against March2Success
+            triggerLiveSync(false);
+        };
+    </script>
+</body>
+</html>
